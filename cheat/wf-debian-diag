@@ -1,0 +1,23 @@
+---
+tags: [debian, securite, workflow]
+---
+# 1. Charge et redémarrages récents
+uptime
+last -n 10
+# -> OK si : load average inférieur au nombre de cœurs, aucun reboot inattendu
+
+# 2. Activité système et mises à jour sur la fenêtre suspecte
+sudo journalctl --since "YYYY-MM-DD HH:MM:SS" --until "YYYY-MM-DD HH:MM:SS"
+sudo grep -E " upgrade | install | remove " /var/log/apt/history.log | tail -n 20
+# -> OK si : activité cohérente avec un job connu ou une mise à jour
+
+# 3. Accès SSH, élévations sudo et comptes utilisateurs
+sudo journalctl -u ssh -u sshd --since "today"
+sudo journalctl _COMM=sudo --since "today"
+sudo awk -F: '($3 >= 1000 || $3 == 0) {print $1":"$3":"$6":"$7}' /etc/passwd
+# -> OK si : uniquement tes clés/IP connues et aucun compte inconnu
+
+# 4. Processus gourmands et sockets réseau
+ps aux --sort=-%cpu | head -n 15
+sudo ss -tulnp
+# -> OK si : aucun binaire inconnu en écoute ou en charge

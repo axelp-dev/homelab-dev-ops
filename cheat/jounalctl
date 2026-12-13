@@ -1,0 +1,18 @@
+---
+tags: [debian, systemd, logs]
+---
+# Logs sur une fenêtre horaire précise
+sudo journalctl --since "YYYY-MM-DD HH:MM:SS" --until "YYYY-MM-DD HH:MM:SS"
+
+# Logs d'un ou plusieurs services depuis aujourd'hui
+sudo journalctl -u ssh -u sshd --since "today"
+
+# Logs filtrés par exécutable (ex: sudo, anacron)
+sudo journalctl _COMM=sudo --since "today"
+
+# Suivre les erreurs en temps réel (priorité err et critique)
+sudo journalctl -f -p err
+
+# Vérifier l'espace disque occupé par les journaux et purger au-delà de 500 Mo
+journalctl --disk-usage
+sudo journalctl --vacuum-size=500M

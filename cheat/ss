@@ -1,0 +1,14 @@
+---
+tags: [reseau, diagnostic, sockets]
+---
+# Lister tous les ports TCP/UDP en écoute avec le processus associé
+sudo ss -tulnp
+
+# Lister les connexions TCP/UDP actives établies
+sudo ss -tupn
+
+# Filtrer sur un port précis (ex: 22 ou 443)
+sudo ss -tulnp '( sport = :22 or dport = :443 )'
+
+# Résumé statistique des sockets par état
+ss -s
