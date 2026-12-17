@@ -1,0 +1,36 @@
+---
+tags: [git, vcs, worktree]
+---
+
+# --- COMMIT ---
+
+# Modifier le message du dernier commit (déjà poussé)
+git commit --amend -m "Nouveau message"
+git push --force-with-lease
+
+# Ajouter des fichiers oubliés au dernier commit (sans changer le message)
+git add <fichier>
+git commit --amend --no-edit
+git push --force-with-lease
+
+# Ajouter des fichiers ET éditer le message du dernier commit
+git add <fichier>
+git commit --amend
+git push --force-with-lease
+
+# --- WORKTREES ---
+
+# Créer un nouveau worktree sur une branche existante
+git worktree add ../<dossier> <branche>
+
+# Créer un nouveau worktree avec une nouvelle branche
+git worktree add -b <nouvelle-branche> ../<dossier> <branche-base>
+
+# Lister tous les worktrees actifs
+git worktree list
+
+# Supprimer proprement un worktree (dossier + référence git)
+git worktree remove ../<dossier>
+
+# Nettoyer les métadonnées des worktrees dont le dossier a été supprimé à la main
+git worktree prune
